@@ -50,7 +50,7 @@ impl App {
             my_password: String::new(),
             target_peer_id: String::new(),
             target_password: String::new(),
-            server_url: "wss://access-remote-server.fly.dev/ws".to_string(),
+            server_url: "wss://access-remote-server.onrender.com/ws".to_string(),
             runtime,
         }
     }
