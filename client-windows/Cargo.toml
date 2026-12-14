@@ -1,0 +1,49 @@
+[package]
+name = "access-remote-client"
+version = "0.1.0"
+edition = "2021"
+authors = ["Access Remote Team"]
+
+[dependencies]
+# Interface gráfica leve
+eframe = "0.27"
+egui = "0.27"
+
+# Networking
+tokio = { version = "1.36", features = ["full"] }
+tokio-tungstenite = { version = "0.21", features = ["native-tls"] }
+futures-util = "0.3"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Captura de tela Windows
+windows = { version = "0.54", features = [
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Foundation",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_System_Memory",
+    "Win32_System_DataExchange",
+    "Win32_System_Ole",
+] }
+
+# Compressão de imagens
+image = { version = "0.24", features = ["jpeg"] }
+
+# Utilitários
+anyhow = "1.0"
+thiserror = "1.0"
+log = "0.4"
+env_logger = "0.11"
+rand = "0.8"
+
+[profile.release]
+opt-level = "z"     # Otimiza para tamanho
+lto = true          # Link-time optimization
+codegen-units = 1   # Melhor otimização
+strip = true        # Remove símbolos de debug
+panic = "abort"     # Reduz tamanho do binário
